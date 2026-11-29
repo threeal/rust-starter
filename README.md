@@ -25,7 +25,7 @@ A minimal template for building a [Rust](https://www.rust-lang.org/) library wit
 
    - **`Cargo.toml`** — Rename the package, set the version your project starts from, and update the description, repository, and other metadata.
    - **`src/`** — Replace the placeholder library, CLI, and tests with your own code.
-   - **`README.md`** and **`CLAUDE.md`** — Replace with a description of and guidance for your project.
+   - **`README.md`** — Replace with a description of your project.
    - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 
    If your project doesn't need a CLI, remove `src/main.rs`, its `exclude-files` entry in `tarpaulin.toml`, the `clap` dependency in `Cargo.toml`, and the binary build in `.github/workflows/release.yaml`. If it won't be published to crates.io, remove `.github/workflows/publish.yaml`.
