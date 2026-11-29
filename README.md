@@ -1,63 +1,57 @@
 # Rust Starter
 
-A minimal template for building a [Rust](https://www.rust-lang.org/) library with an optional CLI. Ships pre-configured with formatting, linting, 100% test coverage enforcement, pre-commit hooks, and CI.
+A minimal template for building a [Rust](https://www.rust-lang.org/) library with an optional CLI, set up so that formatting, linting, tests, and releases take care of themselves.
 
-## Getting Started
+## What You Get
 
-Create a new repository from this template on GitHub using [this link](https://github.com/new?template_name=rust-starter&template_owner=threeal), or clone it locally and point it at your own remote.
+- **On every commit** — a pre-commit hook type checks the code, fixes what [Clippy](https://doc.rust-lang.org/clippy/), rustfmt, and [dprint](https://dprint.dev/) can fix in place, and stops the commit when something is left for you to fix.
+- **On every pull request and push to `main`** — the Check workflow runs the same hook across all files, runs the tests with 100% coverage required, builds the documentation, and verifies that the crate packages.
+- **On every tag you push** — the Release workflow checks that the tag matches the version in `Cargo.toml`, builds the CLI binary, and creates a draft GitHub release with it attached.
+- **On every release you publish** — the Publish workflow publishes the crate to [crates.io](https://crates.io/).
+- **Every day** — [Dependabot](https://docs.github.com/en/code-security/dependabot) opens pull requests to update Cargo dependencies, GitHub Actions, and the Rust toolchain.
 
-## Setup
+## Starting a Project
 
-Install [rustup](https://rustup.rs/), then install the toolchain pinned in `rust-toolchain.toml`:
+1. Create a new repository from this template on GitHub using [this link](https://github.com/new?template_name=rust-starter&template_owner=threeal), then clone it.
 
-```sh
-rustup install
-```
+2. Install [rustup](https://rustup.rs/), [Lefthook](https://lefthook.dev/), [dprint](https://dprint.dev/), and [cargo-tarpaulin](https://github.com/xd009642/tarpaulin), then install the toolchain pinned in `rust-toolchain.toml` and register the pre-commit hook:
 
-Install [cargo-tarpaulin](https://github.com/xd009642/tarpaulin) to run the test suite with coverage:
+   ```sh
+   rustup install
+   lefthook install
+   ```
 
-```sh
-cargo install cargo-tarpaulin
-```
+3. Make the template yours:
 
-Install [Lefthook](https://lefthook.dev/) and [dprint](https://dprint.dev/), then register the pre-commit hook:
+   - **`Cargo.toml`** — Rename the package, set the version your project starts from, and update the description, repository, and other metadata.
+   - **`src/`** — Replace the placeholder library, CLI, and tests with your own code.
+   - **`README.md`** and **`CLAUDE.md`** — Replace with a description of and guidance for your project.
+   - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 
-```sh
-lefthook install
-```
+   If your project doesn't need a CLI, remove `src/main.rs`, its `exclude-files` entry in `tarpaulin.toml`, the `clap` dependency in `Cargo.toml`, and the binary build in `.github/workflows/release.yaml`. If it won't be published to crates.io, remove `.github/workflows/publish.yaml`.
 
-## Customizing
+4. Commit and push. The hook and the Check workflow both run for the first time, and should pass before you start writing your own code.
 
-Replace or extend the template files to fit your project:
+## Developing
 
-- **`src/`** — Replace the placeholder library, CLI, and tests with your own code.
-- **`Cargo.toml`** — Update the package name, description, version, authors, and other metadata.
-- **`CLAUDE.md`** — Replace with guidance specific to your project.
-- **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
-- **`README.md`** — Replace with a description of your project.
-
-If your project doesn't need a CLI, remove `src/main.rs`, its `exclude-files` entry in `tarpaulin.toml`, the `clap` dependency in `Cargo.toml`, and the binary build in `.github/workflows/release.yaml`.
-
-## Development
-
-Run the tests with coverage through tarpaulin:
+Run the tests with coverage:
 
 ```sh
 cargo tarpaulin
 ```
 
-The project enforces 100% code coverage, excluding files listed under `exclude-files` in `tarpaulin.toml`.
+Every file needs 100% coverage, except those you choose to exclude under `exclude-files` in `tarpaulin.toml`.
 
-Each `git commit` runs the pre-commit hook registered during setup, which checks your changes and fixes what it can in place. If it fails, fix any reported issues, re-stage the changed files, and commit again.
-
-After committing, push to `main` or open a pull request from another branch — CI will run the same checks across all files, plus additional checks of its own.
+When the pre-commit hook fixes files, it stops the commit so you can review the fixes. Re-stage the changed files and commit again.
 
 ## Releasing
 
-Update the version in `Cargo.toml`, then push a version tag to create a draft release with notes generated by GitHub and the CLI binary attached. Review the draft on GitHub, edit the notes if needed, and publish it when it's ready.
+Before the first release to crates.io, add a [crates.io API token](https://doc.rust-lang.org/cargo/reference/publishing.html#before-your-first-publish) with publish rights as the `CARGO_REGISTRY_TOKEN` repository secret.
 
-To also publish to [crates.io](https://crates.io/), add a [crates.io API token](https://doc.rust-lang.org/cargo/reference/publishing.html#before-your-first-publish) with publish rights as the `CARGO_REGISTRY_TOKEN` repository secret. Publishing the draft then publishes the crate to crates.io.
+For each release:
+
+1. Update the version in `Cargo.toml` and merge it to `main`.
+2. Push a tag for that version, such as `v1.2.3` or `1.2.3`. The Release workflow creates a draft release with notes generated by GitHub.
+3. Review the draft, edit the notes if needed, and publish it. The Publish workflow then publishes the crate to crates.io.
 
 Once the crate exists on crates.io, you can replace the token with [trusted publishing](https://crates.io/docs/trusted-publishing): add a trusted publisher on crates.io for your repository and `publish.yaml`, then delete the `CARGO_REGISTRY_TOKEN` secret after a release has published through it.
-
-If your project isn't published to crates.io, remove `.github/workflows/publish.yaml`.
