@@ -3,7 +3,7 @@
 fn main() {
     let matches = clap::Command::new("bonacci")
         .version(env!("CARGO_PKG_VERSION"))
-        .about("Generate a Fibonacci sequence up to the given number of terms")
+        .about("Generate a Fibonacci sequence with the given number of terms")
         .arg(
             clap::arg!([n] "The number of terms")
                 .value_parser(clap::value_parser!(usize))
@@ -11,8 +11,8 @@ fn main() {
         )
         .get_matches();
 
-    let n = matches.get_one::<usize>("n").unwrap_or(&0);
-    let output = bonacci::fibonacci_sequence(*n)
+    let n = *matches.get_one::<usize>("n").expect("n is required");
+    let output = bonacci::fibonacci_sequence(n)
         .iter()
         .map(ToString::to_string)
         .collect::<Vec<_>>()
