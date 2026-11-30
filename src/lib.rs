@@ -1,6 +1,6 @@
 //! An example library for generating a Fibonacci sequence.
 
-/// Generates a Fibonacci sequence up to the given number of terms.
+/// Generates a Fibonacci sequence with the given number of terms.
 ///
 /// The sequence starts from `1, 1`, and exactly `n` terms are returned, so an
 /// `n` of 0 yields an empty sequence.

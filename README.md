@@ -4,7 +4,7 @@ A minimal template for building a [Rust](https://www.rust-lang.org/) library wit
 
 ## What You Get
 
-- **On every commit** — a pre-commit hook type checks the code, fixes what [Clippy](https://doc.rust-lang.org/clippy/), rustfmt, and [dprint](https://dprint.dev/) can fix in place, and stops the commit when something is left for you to fix.
+- **On every commit** — a pre-commit hook type-checks the code, fixes what [Clippy](https://doc.rust-lang.org/clippy/), rustfmt, and [dprint](https://dprint.dev/) can fix in place, and stops the commit when something is left for you to fix.
 - **On every pull request and push to `main`** — the Check workflow runs the same hook across all files, runs the tests with 100% coverage required, builds the documentation, and verifies that the crate packages.
 - **On every tag you push** — the Release workflow checks that the tag matches the version in `Cargo.toml`, creates a draft GitHub release, then builds the CLI binary for Linux, macOS, and Windows and attaches each one to the draft.
 - **On every release you publish** — the Publish workflow publishes the crate to [crates.io](https://crates.io/).
