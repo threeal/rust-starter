@@ -26,7 +26,11 @@ jobs:
   build:
     name: Build
     needs: draft
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, ubuntu-26.04-arm, macos-26, macos-26-intel]
     permissions:
       contents: write
     steps:
@@ -49,3 +53,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$GITHUB_REF_NAME" *.tar.gz --clobber
+
+  build-windows:
+    name: Build (windows-2025)
+    needs: draft
+    runs-on: windows-2025
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install toolchain
+        run: rustup install
+
+      - name: Build
+        run: cargo install --path . --root dist --locked
+
+      - name: Archive binaries
+        run: |
+          $NAME = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].name
+          $TARGET = rustc --print host-tuple
+          Compress-Archive dist/bin/* "$NAME-$TARGET.zip"
+
+      - name: Upload binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload $env:GITHUB_REF_NAME (Get-ChildItem *.zip).Name --clobber
