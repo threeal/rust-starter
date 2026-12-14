@@ -58,6 +58,8 @@ jobs:
     name: Build (windows-2025)
     needs: draft
     runs-on: windows-2025
+    env:
+      TARGET: x86_64-pc-windows-msvc
     permissions:
       contents: write
     steps:
@@ -65,16 +67,17 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Install toolchain
-        run: rustup install
+        run: |
+          rustup install
+          rustup target add $env:TARGET
 
       - name: Build
-        run: cargo install --path . --root dist --locked
+        run: cargo install --path . --root dist --locked --target $env:TARGET
 
       - name: Archive binaries
         run: |
           $NAME = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].name
-          $TARGET = rustc --print host-tuple
-          Compress-Archive dist/bin/* "$NAME-$TARGET.zip"
+          Compress-Archive dist/bin/* "$NAME-$env:TARGET.zip"
 
       - name: Upload binaries
         env:
