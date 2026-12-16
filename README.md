@@ -28,7 +28,7 @@ A minimal template for building a [Rust](https://www.rust-lang.org/) library wit
    - **`README.md`** — Replace with a description of your project.
    - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 
-   If your project doesn't need a CLI, remove `src/main.rs`, its `exclude-files` entry in `tarpaulin.toml`, the `clap` dependency in `Cargo.toml`, and both Build jobs in `.github/workflows/release.yaml`. If it won't be published to crates.io, remove `.github/workflows/publish.yaml`.
+   If your project doesn't need a CLI, remove `src/main.rs`, its `exclude-files` entry in `tarpaulin.toml`, the `clap` dependency in `Cargo.toml`, and the Build job in `.github/workflows/release.yaml`. If it won't be published to crates.io, remove `.github/workflows/publish.yaml`.
 
 4. Commit and push. The hook and the Check workflow both run for the first time, and should pass before you start writing your own code.
 
