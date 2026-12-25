@@ -6,7 +6,7 @@ edition = "2024"
 keywords = ["fibonacci", "sequence"]
 license = "Unlicense"
 repository = "https://github.com/threeal/rust-starter"
-rust-version = "1.100"
+rust-version = "1.101"
 description = "An example library and CLI for generating a Fibonacci sequence"
 
 [dependencies]
