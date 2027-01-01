@@ -55,3 +55,9 @@ For each release:
 3. Review the draft, edit the notes if needed, and publish it. The Publish workflow then publishes the crate to crates.io.
 
 Once the crate exists on crates.io, you can replace the token with [trusted publishing](https://crates.io/docs/trusted-publishing): add a trusted publisher on crates.io for your repository and `publish.yaml`, then delete the `CARGO_REGISTRY_TOKEN` secret after a release has published through it.
+
+## Stack-Specific Templates
+
+For a more opinionated starting point in a specific stack:
+
+- **[Full-Stack Starter](https://github.com/threeal/full-stack-starter)** — Full-stack app in Rust with a React web frontend.
